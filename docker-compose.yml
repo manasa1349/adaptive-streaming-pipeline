@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+
+  processor:
+    image: jrottenberg/ffmpeg:6.0-alpine
+    container_name: hls_processor
+    entrypoint: ["/bin/sh", "/app/process.sh"]
+    volumes:
+      - ./process.sh:/app/process.sh
+      - ./video:/app/video
+      - ./media:/app/media
+    working_dir: /app
+    restart: "no"
+
+  web_server:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    container_name: hls_web_server
+    ports:
+      - "8080:80"
+    volumes:
+      - ./media:/usr/share/nginx/html/media
+    depends_on:
+      - processor
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/media/output/master.m3u8 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
