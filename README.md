@@ -175,6 +175,6 @@ See `.env.example` for configurable variables such as:
 
 ## Author
 
-Name: Manasa Tadi
-Project: Adaptive Video Streaming Pipeline (HLS)
-Domain: Backend Development / DevOps
+- Name: Manasa Tadi
+- Project: Adaptive Video Streaming Pipeline (HLS)
+- Domain: Backend Development / DevOps
