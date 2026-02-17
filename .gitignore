@@ -1,5 +1,12 @@
-media/
+# Ignore generated HLS output only
+media/output/
+
+# Ignore logs
 *.log
-*.ts
-*.m3u8
+
+# Ignore environment file
 .env
+
+# OS files
+.DS_Store
+Thumbs.db
