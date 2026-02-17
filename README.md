@@ -76,8 +76,7 @@ adaptive-streaming-pipeline/
 ### Step 1: Clone the Repository
 
 ```
-git clone [https://github.com/manasa1349/adaptive-streaming-pipeline.git](https://github.com/manasa1349/adaptive-streaming-pipeline.git)
-cd adaptive-streaming-pipeline
+git clone [repo_link](https://github.com/manasa1349/adaptive-streaming-pipeline)
 ```
 
 ### Step 2: Add Source Video
